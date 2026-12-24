@@ -236,13 +236,13 @@
         <div class="flex items-center gap-10">
     <div class="flex items-center gap-3">
         <img src="./images/faviconImage.png" alt="Hanswal Interior Studio Logo" class="w-13 h-12 object-contain rounded-md">
-        <button class="font-title-lg text-title-lg font-bold text-[#0D0D0D] block text-left" onclick="window.open('index.html','_self')" style="outline: none;">
+        <button class="font-title-lg text-title-lg font-bold text-[#0D0D0D] block text-left" onclick="window.open('/','_self')" style="outline: none;">
             Hanswal <br><span style="color:#C9A227;">Interiors</span>
         </button>
     </div>  
             <!-- responsive menu bar solved the desktop mode error  we must add this one to all the nav bar at end-->
             <div class="desktop-nav hidden md:flex gap-6 items-center"> 
-                <a class="font-label-md text-label-md text-[#0D0D0D]/80 hover:text-[#0D0D0D] hover:border-b-2 hover:border-[#C9A227]/50 pb-1 transition-all" href="index.html">Home</a>
+                <a class="font-label-md text-label-md text-[#0D0D0D]/80 hover:text-[#0D0D0D] hover:border-b-2 hover:border-[#C9A227]/50 pb-1 transition-all" href="/">Home</a>
                 <a class="font-label-md text-label-md text-[#0D0D0D]/80 hover:text-[#0D0D0D] hover:border-b-2 hover:border-[#C9A227]/50 pb-1 transition-all" href="a_projects.html">Projects</a>
                 <a class="font-label-md text-label-md text-[#0D0D0D]/80 hover:text-[#0D0D0D] hover:border-b-2 hover:border-[#C9A227]/50 pb-1 transition-all" href="a_priceEstimator.html">Price Estimator</a>
                 <a class="font-label-md text-label-md text-[#0D0D0D]/80 hover:text-[#0D0D0D] hover:border-b-2 hover:border-[#C9A227]/50 pb-1 transition-all" href="a_storeLocator.html">Store Locator</a>
@@ -262,7 +262,7 @@
 
     <div id="mobileMenu" class="fixed left-0 right-0 top-20 z-40 hidden flex-col gap-2 border-b border-[#C9A227] bg-white/95 px-4 py-4 shadow-md backdrop-blur lg:hidden">
 
-        <a class="rounded-lg px-3 py-3 text-[#0D0D0D] hover:bg-[#C9A227]/10 font-label-md" href="index.html">Home</a>
+        <a class="rounded-lg px-3 py-3 text-[#0D0D0D] hover:bg-[#C9A227]/10 font-label-md" href="/">Home</a>
         <a class="rounded-lg px-3 py-3 text-[#0D0D0D]/80 hover:bg-[#C9A227]/10 font-label-md" href="a_projects.html">Projects</a>
         <a class="rounded-lg px-3 py-3 text-[#0D0D0D]/80 hover:bg-[#C9A227]/10 font-label-md" href="a_priceEstimator.html">Price Estimator</a>
         <a class="rounded-lg px-3 py-3 text-[#0D0D0D]/80 hover:bg-[#C9A227]/10 font-label-md" href="a_storeLocator.html">Store Locator</a>
@@ -831,94 +831,6 @@
 </div>
 </footer>
 
-<script>
-        // Smooth reveal on scroll interaction
-        document.addEventListener('DOMContentLoaded', () => {
-            const sections = document.querySelectorAll('section');
-            const observerOptions = {
-                threshold: 0.1
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('opacity-100');
-                        entry.target.classList.remove('opacity-0', 'translate-y-10');
-                    }
-                });
-            }, observerOptions);
-
-            sections.forEach(section => {
-                section.classList.add('transition-all', 'duration-700', 'ease-out', 'opacity-0', 'translate-y-10');
-                observer.observe(section);
-            });
-        });
-        // Mobile nav drawer
-        const menuToggle = document.getElementById('menuToggle');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
-        const mobileMenuClose = document.getElementById('mobileMenuClose');
-
-        function openMobileMenu() {
-            mobileMenu.classList.remove('hidden');
-            requestAnimationFrame(() => mobileMenu.classList.add('open'));
-            if (mobileMenuOverlay) mobileMenuOverlay.classList.add('open');
-            document.body.classList.add('menu-open');
-        }
-
-        function closeMobileMenu() {
-            mobileMenu.classList.remove('open');
-            if (mobileMenuOverlay) mobileMenuOverlay.classList.remove('open');
-            document.body.classList.remove('menu-open');
-            setTimeout(() => { if (!mobileMenu.classList.contains('open')) mobileMenu.classList.add('hidden'); }, 300);
-        }
-
-        if (menuToggle) {
-            menuToggle.addEventListener('click', () => {
-                if (mobileMenu.classList.contains('open')) {
-                    closeMobileMenu();
-                } else {
-                    openMobileMenu();
-                }
-            });
-        }
-        if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMobileMenu);
-        if (mobileMenuOverlay) mobileMenuOverlay.addEventListener('click', closeMobileMenu);
-        document.querySelectorAll('#mobileMenu a').forEach(link => {
-            link.addEventListener('click', closeMobileMenu);
-        });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileMenu(); });
-
-        // Sticky nav shadow
-        window.addEventListener('scroll', () => {
-            const nav = document.querySelector('nav');
-            if (nav) nav.classList.toggle('shadow-md', window.scrollY > 20);
-        });
-
-        
-        // FAQ Accordion logic
-        function toggleFaq(button) {
-            const currentItem = button.closest('.faq-item');
-            const answer = currentItem.querySelector('.faq-answer');
-            const allItems = document.querySelectorAll('.faq-item');
-            
-            // Close other items if opened
-            allItems.forEach(item => {
-                if (item !== currentItem && item.classList.contains('active')) {
-                    item.classList.remove('active');
-                    const otherAnswer = item.querySelector('.faq-answer');
-                    otherAnswer.style.maxHeight = null;
-                }
-            });
-
-            // Toggle current item
-            const isActive = currentItem.classList.toggle('active');
-            if (isActive) {
-                answer.style.maxHeight = answer.scrollHeight + "10px";
-            } else {
-                answer.style.maxHeight = null;
-            }
-        }
-
-
-    </script>
+<script src="a_consultancyPage.js"></script>
+</main>
+</body></html>
